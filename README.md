@@ -29,7 +29,7 @@
 
 ---
 
-## 3️⃣ Tecnologías recomendadas
+## 3️⃣ Tecnologías
 
 | Funcionalidad        | Tecnología / Librería                        |
 |---------------------|---------------------------------------------|
