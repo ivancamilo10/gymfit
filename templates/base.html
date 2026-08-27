@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GymFit{% endblock %}</title>
+  {% load static %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="noise"></div>
+  {% if not hide_nav %}
+  <header class="topbar">
+    <a class="brand" href="{% if user.is_authenticated %}{% url 'inicio' %}{% else %}{% url 'landing' %}{% endif %}">
+      <span class="brand-mark">GF</span>
+      GymFit
+    </a>
+    <nav class="nav">
+      {% if user.is_authenticated %}
+        {% if user.is_staff %}
+          <a href="{% url 'panel' %}">Panel</a>
+          <a href="{% url 'panel_usuarios' %}">Socios</a>
+          <a href="{% url 'rutina_lista' %}">Rutinas</a>
+          <a href="{% url 'panel_pagos' %}">Pagos</a>
+          <a href="{% url 'panel_asistencia' %}">Asistencia</a>
+        {% else %}
+          <a href="{% url 'inicio' %}">Inicio</a>
+          <a href="{% url 'mis_rutinas' %}">Rutinas</a>
+          <a href="{% url 'pagos' %}">Pagos</a>
+          <a href="{% url 'asistencia' %}">Asistencia</a>
+          <a href="{% url 'perfil' %}">Perfil</a>
+        {% endif %}
+        <a href="{% url 'kiosco' %}">Kiosco</a>
+        <form class="inline" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="linkish" type="submit">Salir</button>
+        </form>
+      {% else %}
+        <a href="{% url 'kiosco' %}">Entrar con rostro</a>
+        <a href="{% url 'login' %}">Iniciar sesión</a>
+        <a class="btn btn-lime" href="{% url 'registro' %}">Registro</a>
+      {% endif %}
+    </nav>
+  </header>
+  {% endif %}
+
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for message in messages %}
+        <p class="flash flash-{{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="{% block main_class %}page{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

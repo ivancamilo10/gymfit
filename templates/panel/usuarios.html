@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Socios · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Directorio</p>
+<h1>Usuarios registrados</h1>
+<form class="search" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Buscar por nombre o correo">
+  <button class="btn btn-lime" type="submit">Buscar</button>
+</form>
+<div class="card">
+  <table>
+    <thead><tr><th>Socio</th><th>Nivel</th><th>Teléfono</th><th>Membresía</th></tr></thead>
+    <tbody>
+      {% for p in profiles %}
+        <tr>
+          <td><a href="{% url 'panel_usuario' p.user_id %}">{{ p }}</a> <span class="muted">@{{ p.user.username }}</span></td>
+          <td>{{ p.get_experience_level_display }}</td>
+          <td>{{ p.phone|default:"—" }}</td>
+          <td>
+            {% if p.active_membership %}
+              <span class="badge">{{ p.active_membership.get_plan_display }}</span>
+            {% else %}
+              <span class="badge badge-warn">Inactiva</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

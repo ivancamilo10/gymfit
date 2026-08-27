@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}GymFit · Entrenamiento con identidad{% endblock %}
+{% block main_class %}page-tight{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="kicker">Club privado · acceso biométrico</p>
+    <h1 class="display">Tu cupo.<br>Tu rutina.<br>Tu cara es la llave.</h1>
+    <p class="lede">GymFit registra socios, membresías, pagos y asistencia. El kiosco reconoce el rostro, marca la entrada y abre el perfil con las rutinas del día.</p>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href="{% url 'registro' %}">Crear cuenta</a>
+      <a class="btn btn-ghost" href="{% url 'kiosco' %}">Probar kiosco facial</a>
+    </div>
+  </div>
+  <aside class="hero-card">
+    <p class="tiny">Flujo en sala</p>
+    <h2>De la puerta al rack</h2>
+    <ol>
+      <li>El socio se registra o el admin carga su ficha.</li>
+      <li>Se guardan fotos de entrenamiento (hash SHA-256).</li>
+      <li>Se acerca a la cámara: login automático y check-in.</li>
+      <li>Ve rutina, pagos y asistencia. El panel queda solo para staff.</li>
+    </ol>
+  </aside>
+</section>
+{% endblock %}

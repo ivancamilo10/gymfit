@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · GymFit{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" class="card">
+  {% csrf_token %}
+  {% for field in form %}
+    <label>{{ field.label }}{{ field }}{{ field.errors }}</label>
+  {% endfor %}
+  <h2>Ejercicios</h2>
+  {{ formset.management_form }}
+  <div class="formset">
+    {% for f in formset %}
+      <div class="formset-row">
+        {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+        {{ f.name }}{{ f.sets }}{{ f.reps }}{{ f.rest_seconds }}{{ f.order }}
+        {% if f.DELETE %}{{ f.DELETE }}{% endif %}
+      </div>
+      {{ f.errors }}
+    {% endfor %}
+  </div>
+  <p style="margin-top:1rem"><button class="btn btn-lime" type="submit">Guardar rutina</button></p>
+</form>
+{% endblock %}

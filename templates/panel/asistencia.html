@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Asistencia · Panel{% endblock %}
+{% block content %}
+<p class="kicker">Hoy {{ today }}</p>
+<h1>Asistencia</h1>
+<div class="card">
+  <table>
+    <thead><tr><th>Socio</th><th>Entrada</th><th>Método</th></tr></thead>
+    <tbody>
+      {% for a in attendances %}
+        <tr>
+          <td>{{ a.user.get_full_name|default:a.user.username }}</td>
+          <td>{{ a.check_in }}</td>
+          <td>{{ a.get_method_display }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

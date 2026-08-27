@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Kiosco · GymFit{% endblock %}
+{% block body_class %}kiosk-body{% endblock %}
+{% block content %}
+<div class="kiosk-stage">
+  <div class="video-shell">
+    <video id="cam" autoplay playsinline></video>
+    <div class="scan-line"></div>
+  </div>
+  <div class="kiosk-copy">
+    <p class="tiny">Acceso a sala</p>
+    <h1 class="display" style="font-size:4rem">Mira a la cámara</h1>
+    <p class="lede">Reconocimiento facial + check-in automático. Si no hay coincidencia, usa usuario y contraseña.</p>
+    <p id="status" class="muted">Buscando rostro…</p>
+    <button class="btn btn-lime" type="button" id="capture">Reconocer ahora</button>
+    <p><a href="{% url 'login' %}">Entrar con contraseña</a></p>
+  </div>
+</div>
+<canvas id="shot" hidden></canvas>
+{% endblock %}
+{% block extra_js %}
+<script>
+  window.GYMFIT_FACE = {
+    url: "{% url 'kiosco_reconocer' %}",
+    csrf: "{{ csrf_token }}",
+    auto: true
+  };
+</script>
+<script src="{% static 'js/webcam.js' %}"></script>
+{% endblock %}

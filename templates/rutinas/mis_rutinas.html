@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Mis rutinas · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Entrenamiento</p>
+<h1>Rutinas asignadas</h1>
+<div class="stack">
+  {% for item in assignments %}
+    <article class="card">
+      <p class="tiny">{{ item.routine.get_experience_level_display }} · {{ item.routine.duration_minutes }} min</p>
+      <h2>{{ item.routine.name }}</h2>
+      <p class="muted">{{ item.routine.description }}</p>
+      <table>
+        <thead><tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th></tr></thead>
+        <tbody>
+          {% for ex in item.routine.exercises.all %}
+            <tr>
+              <td>{{ ex.name }}</td>
+              <td>{{ ex.sets }}</td>
+              <td>{{ ex.reps }}</td>
+              <td>{{ ex.rest_seconds }}s</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </article>
+  {% empty %}
+    <p class="muted">No tienes rutinas asignadas todavía.</p>
+  {% endfor %}
+</div>
+{% endblock %}

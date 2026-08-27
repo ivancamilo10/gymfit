@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Perfil · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Ficha</p>
+<h1>Perfil</h1>
+<div class="grid-2">
+  <section class="card">
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <label>{{ field.label }}{{ field }}{{ field.errors }}</label>
+      {% endfor %}
+      <button class="btn btn-lime" type="submit">Guardar</button>
+    </form>
+  </section>
+  <aside class="stack">
+    <article class="card">
+      <p class="tiny">Membresía activa</p>
+      {% if membership %}
+        <h2>{{ membership.get_plan_display }}</h2>
+        <p class="muted">{{ membership.start_date }} → {{ membership.end_date }}</p>
+      {% else %}
+        <p class="muted">No hay membresía vigente.</p>
+      {% endif %}
+    </article>
+    <article class="card">
+      <p class="tiny">Fotos de entrenamiento</p>
+      <p class="muted">Hash SHA-256 por imagen. El encoding se usa para el login facial.</p>
+      {% for img in face_images %}
+        <p class="tiny">{{ img.image_hash }}</p>
+      {% empty %}
+        <p class="muted">Sin fotos.</p>
+      {% endfor %}
+      <a class="btn btn-ghost" href="{% url 'enrolar_rostro' %}">Capturar rostro</a>
+    </article>
+  </aside>
+</div>
+{% endblock %}

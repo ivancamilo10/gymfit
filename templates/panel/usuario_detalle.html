@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ member.get_full_name }} · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Ficha de socio</p>
+<h1>{{ member.get_full_name|default:member.username }}</h1>
+<p class="muted">{{ member.email }} · {{ profile.get_experience_level_display }}</p>
+<div class="grid-3">
+  <article class="card">
+    <p class="tiny">Membresía activa</p>
+    {% if membership %}
+      <h2>{{ membership.get_plan_display }}</h2>
+      <p class="muted">Hasta {{ membership.end_date }}</p>
+    {% else %}
+      <p class="muted">Sin vigencia.</p>
+    {% endif %}
+  </article>
+  <article class="card">
+    <p class="tiny">Rostros</p>
+    <h2>{{ member.face_images.count }}</h2>
+  </article>
+  <article class="card">
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="attendance">
+      <button class="btn btn-lime" type="submit">Check-in manual</button>
+    </form>
+  </article>
+</div>
+
+<div class="grid-2" style="margin-top:1.2rem">
+  <section class="card">
+    <h2>Nueva membresía</h2>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="membership">
+      {% for field in membership_form %}
+        <label>{{ field.label }}{{ field }}</label>
+      {% endfor %}
+      <button class="btn btn-ghost" type="submit">Guardar</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Registrar pago</h2>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="payment">
+      {% for field in payment_form %}
+        <label>{{ field.label }}{{ field }}</label>
+      {% endfor %}
+      <button class="btn btn-ghost" type="submit">Guardar</button>
+    </form>
+  </section>
+</div>
+
+<section class="card" style="margin-top:1.2rem">
+  <h2>Asignar rutina</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="assign">
+    {% for field in assignment_form %}
+      <label>{{ field.label }}{{ field }}</label>
+    {% endfor %}
+    <button class="btn btn-lime" type="submit">Asignar</button>
+  </form>
+  <ul>
+    {% for a in assignments %}
+      <li>{{ a.routine.name }}</li>
+    {% empty %}
+      <li class="muted">Sin rutinas.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<div class="grid-2" style="margin-top:1.2rem">
+  <section class="card">
+    <h2>Pagos</h2>
+    {% for p in payments %}
+      <p>{{ p.description }} · ${{ p.amount }} · {{ p.get_status_display }}</p>
+    {% endfor %}
+  </section>
+  <section class="card">
+    <h2>Asistencia reciente</h2>
+    {% for a in attendances %}
+      <p>{{ a.check_in }} · {{ a.get_method_display }}</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

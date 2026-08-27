@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sin permiso{% endblock %}
+{% block content %}
+<h1>Acceso restringido</h1>
+<p class="muted">El dashboard completo es solo para staff.</p>
+<a class="btn btn-lime" href="{% url 'inicio' %}">Volver</a>
+{% endblock %}

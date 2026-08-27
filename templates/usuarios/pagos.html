@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Pagos · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Finanzas</p>
+<h1>Historial de pagos</h1>
+<div class="card">
+  <table>
+    <thead><tr><th>Fecha</th><th>Concepto</th><th>Monto</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for p in payments %}
+        <tr>
+          <td>{{ p.created_at }}</td>
+          <td>{{ p.description }}</td>
+          <td>${{ p.amount }}</td>
+          <td><span class="badge {% if p.status == 'pendiente' %}badge-warn{% endif %}">{{ p.get_status_display }}</span></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="muted">Sin pagos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

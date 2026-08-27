@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Panel · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Staff</p>
+<h1>Dashboard</h1>
+<div class="grid-4">
+  <article class="card stat"><span class="tiny">Socios</span><b>{{ users_count }}</b></article>
+  <article class="card stat"><span class="tiny">Membresías activas</span><b>{{ active_memberships }}</b></article>
+  <article class="card stat"><span class="tiny">Pagos pendientes</span><b>{{ pending_count }}</b></article>
+  <article class="card stat"><span class="tiny">Asistieron hoy</span><b>{{ attended_today }}</b></article>
+</div>
+<div class="grid-2" style="margin-top:1.2rem">
+  <section class="card">
+    <h2>Pagos pendientes</h2>
+    <table>
+      <thead><tr><th>Socio</th><th>Monto</th></tr></thead>
+      <tbody>
+        {% for p in pending_payments %}
+          <tr><td>{{ p.user.get_full_name|default:p.user.username }}</td><td>${{ p.amount }}</td></tr>
+        {% empty %}
+          <tr><td colspan="2" class="muted">Nada pendiente.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p><a href="{% url 'panel_pagos' %}">Gestionar pagos</a></p>
+  </section>
+  <section class="card">
+    <h2>Check-ins de hoy</h2>
+    {% for a in today_attendance %}
+      <p>{{ a.user.get_full_name|default:a.user.username }} · {{ a.check_in|time }} · {{ a.get_method_display }}</p>
+    {% empty %}
+      <p class="muted">Nadie ha pasado aún.</p>
+    {% endfor %}
+  </section>
+</div>
+<section class="card" style="margin-top:1.2rem">
+  <h2>Últimos socios</h2>
+  <table>
+    <thead><tr><th>Nombre</th><th>Nivel</th><th>Membresía</th></tr></thead>
+    <tbody>
+      {% for p in recent_users %}
+        <tr>
+          <td><a href="{% url 'panel_usuario' p.user_id %}">{{ p }}</a></td>
+          <td>{{ p.get_experience_level_display }}</td>
+          <td>{% if p.active_membership %}{{ p.active_membership.get_plan_display }}{% else %}—{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Pagos · Panel{% endblock %}
+{% block content %}
+<p class="kicker">Caja</p>
+<h1>Pagos y membresías</h1>
+<div class="card">
+  <table>
+    <thead><tr><th>Socio</th><th>Concepto</th><th>Monto</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+      {% for p in payments %}
+        <tr>
+          <td>{{ p.user.get_full_name|default:p.user.username }}</td>
+          <td>{{ p.description }}</td>
+          <td>${{ p.amount }}</td>
+          <td>{{ p.get_status_display }}</td>
+          <td>
+            {% if p.status == 'pendiente' %}
+              <form method="post">{% csrf_token %}
+                <input type="hidden" name="payment_id" value="{{ p.pk }}">
+                <button class="btn btn-lime" type="submit">Marcar pagado</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

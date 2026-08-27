@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Registrar rostro · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Biometría</p>
+<h1>Enrolar rostro</h1>
+<div class="grid-2">
+  <div>
+    <div class="video-shell">
+      <video id="cam" autoplay playsinline></video>
+      <div class="scan-line"></div>
+    </div>
+    <p id="status" class="muted">Concede acceso a la cámara y pulsa capturar.</p>
+    <button class="btn btn-lime" type="button" id="capture">Guardar foto de entrenamiento</button>
+  </div>
+  <aside class="card">
+    <p>Se detecta el rostro con OpenCV / face_recognition. Guardamos la imagen y un hash SHA-256 para verificación. El encoding (si está disponible) sirve para el login automático en el kiosco.</p>
+  </aside>
+</div>
+<canvas id="shot" hidden></canvas>
+{% endblock %}
+{% block extra_js %}
+<script>
+  window.GYMFIT_FACE = {
+    url: "{% url 'enrolar_rostro_guardar' %}",
+    csrf: "{{ csrf_token }}",
+    redirect: "{% url 'perfil' %}"
+  };
+</script>
+<script src="{% static 'js/webcam.js' %}"></script>
+{% endblock %}

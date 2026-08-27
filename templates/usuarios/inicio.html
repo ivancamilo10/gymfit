@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Inicio · GymFit{% endblock %}
+{% block content %}
+<p class="kicker">Hola, {{ user.first_name|default:user.username }}</p>
+<h1>Tu sala, hoy</h1>
+<div class="grid-3">
+  <article class="card">
+    <p class="tiny">Membresía</p>
+    {% if membership %}
+      <h2>{{ membership.get_plan_display }}</h2>
+      <p class="muted">Vigente hasta {{ membership.end_date }}</p>
+      <span class="badge">Activa</span>
+    {% else %}
+      <h2>Sin plan</h2>
+      <p class="muted">Pide al staff que active tu membresía.</p>
+    {% endif %}
+  </article>
+  <article class="card">
+    <p class="tiny">Nivel</p>
+    <h2>{{ profile.get_experience_level_display }}</h2>
+    <p class="muted">Las rutinas se asignan por este nivel.</p>
+  </article>
+  <article class="card">
+    <p class="tiny">Rostro</p>
+    <h2>{% if user.face_images.exists %}Listo{% else %}Pendiente{% endif %}</h2>
+    <a class="btn btn-ghost" href="{% url 'enrolar_rostro' %}">Registrar cámara</a>
+  </article>
+</div>
+
+<section class="stack" style="margin-top:1.6rem">
+  <h2>Rutinas asignadas</h2>
+  {% for item in routines %}
+    <article class="card">
+      <div class="grid-2">
+        <div>
+          <p class="tiny">{{ item.routine.get_experience_level_display }} · {{ item.routine.duration_minutes }} min</p>
+          <h3>{{ item.routine.name }}</h3>
+          <p class="muted">{{ item.routine.description }}</p>
+        </div>
+        <table>
+          <thead><tr><th>Ejercicio</th><th>Series</th><th>Reps</th></tr></thead>
+          <tbody>
+            {% for ex in item.routine.exercises.all %}
+              <tr><td>{{ ex.name }}</td><td>{{ ex.sets }}</td><td>{{ ex.reps }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  {% empty %}
+    <p class="muted">Aún no tienes rutinas. El admin puede asignarlas por nivel.</p>
+  {% endfor %}
+</section>
+
+<div class="grid-2" style="margin-top:1.6rem">
+  <section class="card">
+    <h2>Pagos</h2>
+    {% for p in payments %}
+      <p>{{ p.description }} · ${{ p.amount }}
+        <span class="badge {% if p.status == 'pendiente' %}badge-warn{% endif %}">{{ p.get_status_display }}</span>
+      </p>
+    {% empty %}
+      <p class="muted">Sin pagos.</p>
+    {% endfor %}
+    <a href="{% url 'pagos' %}">Ver historial</a>
+  </section>
+  <section class="card">
+    <h2>Asistencia</h2>
+    {% for a in attendances %}
+      <p>{{ a.check_in }} · {{ a.get_method_display }}</p>
+    {% empty %}
+      <p class="muted">Sin check-ins todavía.</p>
+    {% endfor %}
+    <a href="{% url 'asistencia' %}">Ver historial</a>
+  </section>
+</div>
+{% endblock %}
